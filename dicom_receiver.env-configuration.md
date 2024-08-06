@@ -9,3 +9,5 @@
 `FILENAME_CONVENTION=MR` – If set to `SOP` the file name will be saved as the SOPInstanceUID (e.g., 1.2.840.113619.2.495.11554579.117579.25149.1646681242.68.dcm). If set to `MR` the file name will be saved in this format: SerieMR-SeriesNumber-InstanceNumber-EchoNumber.dcm (e.g., SerieMR-0003-0001-1.dcm).
 
 `DICOM_SERVER_PORT=5000` – change to unused port locally, if needed
+
+`SPECIAL_CHARS_TO_REPLACE` - add a list of special characters that are in the series label that should be replaced in double quotes, (e.g., " !([]{};?@#$%^&*+-/\|,><"). These special characters will be replaced by a single underscore in the series label.
