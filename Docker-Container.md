@@ -28,7 +28,7 @@ docker build -t storescu -f utils/Dockerfile.storescu ./
 Use the command below to pull the latest image of the DICOM Receiver tool from DockerHub:
 
 ```
-docker pull trendscenter/coins-dicom-receiver:latest
+docker pull trendscenter/coins-dicom-receiver:1.1.2
 ```
 
 ## 4. Run the DICOM Receiver
@@ -42,7 +42,7 @@ docker run \
   -v $RECEIVER_HOME/validated_images:/home/coins/validated_images \
   -v $RECEIVER_HOME/lost+found:/home/coins/lost+found \
   -v $RECEIVER_HOME/logs:/home/coins/logs \
-  -p 4448:5000 trendscenter/coins-dicom-receiver:0.0.1
+  -p 4448:5000 trendscenter/coins-dicom-receiver:1.1.2
 ```
 Here, $RECEIVER_HOME is the location on your local filesystem. Replace $RECEIVER_HOME in the command with the path where the folders received_images, validated_images, lost+found, logs, and the environment file dicom-receiver.env are located. Alternatively, set $RECEIVER_HOME using one of the commands below based on your operating system:
 
