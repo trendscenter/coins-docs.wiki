@@ -17,21 +17,14 @@ docker login -u coinstrends
 
 At the password prompt enter the personal access token. Please request this access token from the COINS team. 
 
-## 2. Prepare `storescu`
-Ensure you have Dockerfile.storescu. storescu is a command-line utility used to send DICOM images and related data from a local system to a remote DICOM-compliant Picture Archiving and Communication System (PACS), DICOM server, or another DICOM node. Run the following command from the location where Dockerfile.storescu is located:
-
-```
-docker build -t storescu -f utils/Dockerfile.storescu ./
-```
-
-## 3. Pull the Latest DICOM Receiver Image
+## 2. Pull the Latest DICOM Receiver Image
 Use the command below to pull the latest image of the DICOM Receiver tool from DockerHub:
 
 ```
 docker pull trendscenter/coins-dicom-receiver:1.1.2
 ```
 
-## 4. Run the DICOM Receiver
+## 3. Run the DICOM Receiver
 Once the image is pulled, use the following command to run the image:
 
 
@@ -53,15 +46,6 @@ set RECEIVER_HOME=C://path/to/folder
 b. For macOS and Linux:
 ```
 export RECEIVER_HOME=/path/to/folder
-```
-
-## 5. Run storescu to send images
-Using below docker run command, run the `storescu` (image built in step 2) to send images
-
-```
-docker run -v /path/where/the/images/are/:/home/coins/dicom/data/ storescu \
--c COINSDCMRCV@host.docker.internal:4448 \
-/home/coins/dicom/data/
 ```
 
 Here, `/home/coins/dicom/data/` represents the directory where you want to mount the files from your local filesystem to the container filesystem.
